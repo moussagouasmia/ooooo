@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قسم الحدائق - حديقتي الذكية</title>
+    <style>
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .phone-screen {
+            width: 360px;
+            height: 640px;
+            background: #fff;
+            border: 12px solid #333;
+            border-radius: 30px;
+            position: relative;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            background-color: #2e7d32;
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: white;
+            font-size: 20px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            border-right: 4px solid #2e7d32;
+            padding-right: 10px;
+        }
+
+        /* بطاقة الحديقة */
+        .park-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: transform 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .park-card:hover {
+            transform: scale(1.02);
+        }
+
+        .park-image {
+            width: 100%;
+            height: 150px;
+            background: #e0e0e0 url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80') center/cover;
+            position: relative;
+        }
+
+        .park-status {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #4caf50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .park-info {
+            padding: 15px;
+        }
+
+        .park-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0;
+        }
+
+        .park-location {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0 10px;
+        }
+
+        .park-features {
+            display: flex;
+            gap: 10px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* شريط التنقل السفلي */
+        .nav-bar {
+            margin-top: auto;
+            background: #f8f9fa;
+            height: 60px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #ddd;
+        }
+
+        .nav-link { text-decoration: none; font-size: 20px; color: #999; }
+        .nav-link.active { color: #2e7d32; }
+    </style>
+</head>
+<body>
+
+<div class="phone-screen">
+    <header class="header">
+        <a href="main.html" class="back-btn">➔</a>
+        <h3 style="margin:0">استكشف الحدائق</h3>
+    </header>
+
+    <div class="content">
+        <div class="section-title">الجزائر العاصمة</div>
+
+        <a href="7ama.html" class="park-card">
+            <div class="park-image">
+                <div class="park-status">مفتوح الآن</div>
+            </div>
+            <div class="park-info">
+                <h4 class="park-name">حديقة التجارب الحامة</h4>
+                <p class="park-location">📍 شارع حسيبة بن بوعلي، العاصمة</p>
+                <div class="park-features">
+                    <span>🕒 09:00 - 18:00</span>
+                    <span>⭐ 4.8</span>
+                </div>
+            </div>
+        </a>
+        
+        <p style="text-align: center; color: #999; font-size: 12px; margin-top: 20px;">
+            سيتم إضافة المزيد من الحدائق قريباً..
+        </p>
+    </div>
+
+    <nav class="nav-bar">
+        <a href="main.html" class="nav-link">🏠</a>
+        <a href="parks.html" class="nav-link active">📍</a>
+        <a href="#" class="nav-link">🔔</a>
+        <a href="profile.html" class="nav-link">⚙️</a>
+    </nav>
+</div>
+
+</body>
+</html>

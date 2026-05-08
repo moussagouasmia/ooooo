@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حديقة الحامة - الدليل الكامل</title>
+    <style>
+        :root { --primary: #2e7d32; --accent: #4caf50; --bg: #f4f7f6; }
+        
+        body { 
+            background-color: var(--bg); 
+            margin: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .phone-screen { 
+            width: 360px; 
+            height: 640px; 
+            background: white; 
+            border: 12px solid #333; 
+            border-radius: 35px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3); 
+        }
+
+        .scrollable-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 20px;
+        }
+
+        .hero-image { 
+            width: 100%; 
+            height: 150px; 
+            background: url('https://images.unsplash.com/photo-1598331885036-581987c76a29?auto=format&fit=crop&w=500') center/cover;
+            position: relative; 
+        }
+
+        .info-section { padding: 15px; }
+        .title { font-size: 20px; color: var(--primary); margin: 0; font-weight: bold; }
+        .price-badge { 
+            background: #e8f5e9; color: var(--primary); 
+            padding: 5px 12px; border-radius: 20px; 
+            font-weight: bold; font-size: 13px; display: inline-block; margin: 8px 0;
+        }
+
+        .schedule-table {
+            width: 100%;
+            background: #fff8e1;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ffe082;
+            font-size: 12px;
+        }
+        .schedule-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #ffecb3; }
+        .schedule-row:last-child { border-bottom: none; }
+
+        .map-box {
+            width: 100%; height: 140px;
+            border-radius: 15px; margin: 10px 0;
+            border: 2px solid #eee; overflow: hidden;
+            background: #f9f9f9;
+        }
+        .map-box img { width: 100%; height: 100%; object-fit: contain; }
+
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 5px; margin: 10px 0;
+        }
+        .gallery-item { height: 65px; background: #f0f0f0; border-radius: 8px; overflow: hidden; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* تنسيق قسم المرافق الجديد */
+        .facilities-card {
+            background: #f0f4f1;
+            padding: 12px;
+            border-radius: 15px;
+            margin-top: 10px;
+        }
+        .facilities-title { color: var(--primary); font-weight: bold; font-size: 14px; margin-bottom: 8px; border-bottom: 1px solid #c8d6c9; padding-bottom: 4px; }
+        .facilities-list { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 6px; 
+            font-size: 11px; 
+            color: #444;
+        }
+        .facility-item { display: flex; align-items: center; gap: 4px; }
+
+        .detail-card { 
+            background: #f9f9f9; padding: 12px; 
+            border-radius: 12px; margin-bottom: 10px; 
+            border-right: 4px solid var(--primary); cursor: pointer;
+        }
+
+        .slide-panel {
+            position: absolute; bottom: -100%; left: 0; 
+            width: 100%; height: 90%;
+            background: white; border-top-left-radius: 25px; border-top-right-radius: 25px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.2); z-index: 10;
+            transition: 0.4s ease; padding: 20px; box-sizing: border-box;
+            overflow-y: auto;
+        }
+        .slide-panel.active { bottom: 0; }
+        .handle { width: 40px; height: 5px; background: #ccc; border-radius: 10px; margin: 0 auto 15px; }
+
+        .footer-sticky {
+            padding: 12px; background: white; border-top: 1px solid #eee;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .btn-main {
+            background: var(--primary); color: white; 
+            padding: 12px; border-radius: 10px; 
+            text-align: center; text-decoration: none; font-weight: bold; font-size: 14px;
+        }
+        .btn-download {
+            background: #546e7a; color: white; 
+            padding: 10px; border-radius: 10px; 
+            text-align: center; text-decoration: none; font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-screen">
+    <div class="scrollable-content">
+        <div class="hero-image"></div>
+
+        <div class="info-section">
+            <h1 class="title">حديقة التجارب - الحامة</h1>
+            <div class="price-badge">تذكرة الدخول: 500 د.ج</div>
+            
+            <div class="schedule-table">
+                <div style="font-weight: bold; margin-bottom: 5px; color: #f57c00;">🕒 مواعيد العمل:</div>
+                <div class="schedule-row"><span>الفترة الشتوية:</span> <span>09:00 - 17:00</span></div>
+                <div class="schedule-row"><span>الفترة الصيفية:</span> <span>09:00 - 19:00</span></div>
+                <div class="schedule-row"><span>أيام العمل:</span> <span>يومياً (7/7)</span></div>
+            </div>
+
+            <div class="map-box">
+                <img src="image.png" alt="الخريطة">
+            </div>
+
+            <p style="font-size: 13px; color: #333; font-weight: bold;">معرض الصور (9 لقطات):</p>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="img1.png" alt="1"></div>
+                <div class="gallery-item"><img src="img2.png" alt="2"></div>
+                <div class="gallery-item"><img src="img3.png" alt="3"></div>
+                <div class="gallery-item"><img src="img4.png" alt="4"></div>
+                <div class="gallery-item"><img src="img5.png" alt="5"></div>
+                <div class="gallery-item"><img src="img6.png" alt="6"></div>
+                <div class="gallery-item"><img src="img7.png" alt="7"></div>
+                <div class="gallery-item"><img src="img8.png" alt="8"></div>
+                <div class="gallery-item"><img src="img9.png" alt="9"></div>
+            </div>
+
+            <div class="detail-card" onclick="togglePanel(true)">
+                <h4>🌿 الموسوعة العلمية للنباتات</h4>
+                <p>اضغط لعرض تفاصيل الأشجار المعمرة والنادرة.</p>
+            </div>
+
+            <div class="facilities-card">
+                <div class="facilities-title">🏢 المرافق والمسارات المتاحة:</div>
+                <div class="facilities-list">
+                    <div class="facility-item">🌱 ممرات النباتات</div>
+                    <div class="facility-item">🌴 ممر اليوكا</div>
+                    <div class="facility-item">🌿 ممر النولينا</div>
+                    <div class="facility-item">🌳 ممر الحور (البلاتان)</div>
+                    <div class="facility-item">🐉 ممر الدراسينا</div>
+                    <div class="facility-item">🎍 ممر الخيزران (البامبو)</div>
+                    <div class="facility-item">🍃 ممر الفيكس</div>
+                    <div class="facility-item">🏛️ الحديقة الكلاسيكية</div>
+                    <div class="facility-item">⛲ نافورتان</div>
+                    <div class="facility-item">🪑 منطقة جلوس</div>
+                    <div class="facility-item">🦁 حديقة الحيوانات</div>
+                    <div class="facility-item">🍴 مطعمان</div>
+                    <div class="facility-item">🌅 تراس</div>
+                    <div class="facility-item">🌊 شجرة طرزان + بحيرة</div>
+                    <div class="facility-item">🗿 تماثيل</div>
+                    <div class="facility-item">🕌 مصلى</div>
+                    <div class="facility-item">🏫 مركز تربية بيئية</div>
+                    <div class="facility-item">🪴 حديقة نباتية</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-sticky">
+        <a href="#" class="btn-download" onclick="window.print()">📥 تحميل دليل الزيارة (PDF)</a>
+        <a href="paying.html" class="btn-main">🎫 حجز تذكرة (500 د.ج)</a>
+    </div>
+
+    <div id="encyclopedia" class="slide-panel">
+        <div class="handle" onclick="togglePanel(false)"></div>
+        <h3 style="color: var(--primary); text-align: center;">الموسوعة الكاملة لنباتات الحامة</h3>
+        
+        <div style="border-bottom: 1px solid #eee; padding: 10px 0;">
+            <div style="color: var(--primary); font-weight: bold;">أشجار اللبخ (Ficus macrophylla)</div>
+            <p style="font-size: 12px; color: #444; margin-top: 5px;">أشجار عملاقة موطنها أستراليا، تشتهر بجذورها الهوائية التي تتحول لجذوع إضافية.</p>
+        </div>
+        <div style="border-bottom: 1px solid #eee; padding: 10px 0;">
+            <div style="color: var(--primary); font-weight: bold;">النخيل الكناري (Phoenix canariensis)</div>
+            <p style="font-size: 12px; color: #444; margin-top: 5px;">أقدم أنواع النخيل في الممرات الفرنسية، يمتاز بجذعه الضخم.</p>
+        </div>
+        <div style="border-bottom: 1px solid #eee; padding: 10px 0;">
+            <div style="color: var(--primary); font-weight: bold;">زنبق الماء العملاق</div>
+            <p style="font-size: 12px; color: #444; margin-top: 5px;">نبات مائي مذهل في الأحواض الإنجليزية، أوراقه دائرية ضخمة.</p>
+        </div>
+        <div style="border-bottom: 1px solid #eee; padding: 10px 0;">
+            <div style="color: var(--primary); font-weight: bold;">شجرة الكافور</div>
+            <p style="font-size: 12px; color: #444; margin-top: 5px;">أشجار معمرة معطرة تستخدم في الطب والعطور.</p>
+        </div>
+        <div style="border-bottom: 1px solid #eee; padding: 10px 0;">
+            <div style="color: var(--primary); font-weight: bold;">شجرة البامبو</div>
+            <p style="font-size: 12px; color: #444; margin-top: 5px;">تشكل غابة استوائية مصغرة وممرات طبيعية رائعة.</p>
+        </div>
+        <div style="border-bottom: 1px solid #eee; padding: 10px 0;">
+            <div style="color: var(--primary); font-weight: bold;">أشجار الدراسينا</div>
+            <p style="font-size: 12px; color: #444; margin-top: 5px;">تُعرف بـ "شجرة التنين"، وتتميز بشكلها المظلي الفريد.</p>
+        </div>
+        <div style="border-bottom: 1px solid #eee; padding: 10px 0;">
+            <div style="color: var(--primary); font-weight: bold;">نبات السيكاس</div>
+            <p style="font-size: 12px; color: #444; margin-top: 5px;">نبات معمر نادر ينتمي لعصور ما قبل التاريخ.</p>
+        </div>
+
+        <button onclick="togglePanel(false)" style="width: 100%; padding: 10px; margin-top: 20px; border: none; background: #f0f0f0; border-radius: 8px; cursor: pointer;">إغلاق الموسوعة</button>
+    </div>
+</div>
+
+<script>
+    function togglePanel(show) {
+        const panel = document.getElementById('encyclopedia');
+        if (show) panel.classList.add('active');
+        else panel.classList.remove('active');
+    }
+</script>
+
+</body>
+</html>

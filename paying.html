@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدفع الإلكتروني - حديقتي الذكية</title>
+    <style>
+        :root { --primary: #2e7d32; --dark: #1b5e20; --gray: #f4f7f6; }
+        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; font-family: 'Segoe UI', sans-serif; }
+        
+        .phone-screen { 
+            width: 360px; height: 640px; background: white; border: 12px solid #333; 
+            border-radius: 30px; position: relative; overflow-y: auto; display: flex; flex-direction: column; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2); 
+        }
+
+        .header { background: var(--primary); color: white; padding: 25px 20px 45px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+        
+        /* تعديل الهامش هنا (margin-top) لإنزال البطاقة قليلاً */
+        .card-visual {
+            width: 90%; height: 170px; background: linear-gradient(135deg, #1b5e20 0%, #4caf50 100%);
+            margin: -25px auto 20px; border-radius: 15px; padding: 20px; box-sizing: border-box;
+            color: white; display: flex; flex-direction: column; justify-content: space-between;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2); transition: 0.3s; position: relative; z-index: 10;
+        }
+        .chip { width: 40px; height: 30px; background: #ffd700; border-radius: 5px; opacity: 0.8; }
+        .card-number-display { font-size: 18px; letter-spacing: 2px; margin-top: 20px; font-family: 'Courier New', Courier, monospace; }
+        .card-details-row { display: flex; justify-content: space-between; font-size: 12px; }
+
+        .payment-form { padding: 20px; flex-grow: 1; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 13px; font-weight: bold; color: #555; margin-bottom: 5px; }
+        input, select { 
+            width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; 
+            box-sizing: border-box; outline: none; transition: 0.3s; font-size: 14px;
+        }
+        input:focus { border-color: var(--primary); }
+
+        .ticket-selector {
+            display: flex; gap: 10px; margin-bottom: 15px;
+        }
+        .ticket-type {
+            flex: 1; display: flex; align-items: center; justify-content: center;
+            gap: 5px; padding: 10px; border: 1px solid #ddd; border-radius: 8px;
+            font-size: 12px; cursor: pointer; transition: 0.3s;
+        }
+        .ticket-type input { width: auto; margin: 0; }
+        .ticket-type:has(input:checked) { border-color: var(--primary); background: #e8f5e9; }
+
+        .row { display: flex; gap: 10px; }
+
+        .price-summary {
+            background: #e8f5e9; padding: 15px; border-radius: 10px; margin-bottom: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .pay-btn {
+            width: 100%; padding: 15px; background: var(--primary); color: white;
+            border: none; border-radius: 10px; font-weight: bold; font-size: 16px;
+            cursor: pointer;
+        }
+
+        .success-overlay {
+            display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.98); z-index: 100; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center; border-radius: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-screen">
+    <div class="header"><h3 style="margin:0">إتمام الدفع</h3></div>
+
+    <div class="card-visual">
+        <div class="chip"></div>
+        <div class="card-number-display" id="card-num-view">•••• •••• •••• ••••</div>
+        <div class="card-details-row">
+            <div>
+                <div style="opacity: 0.7;">صاحب البطاقة</div>
+                <div id="card-name-view">NAME SURNAME</div>
+            </div>
+            <div>
+                <div style="opacity: 0.7;">تنتهي في</div>
+                <div id="card-date-view">MM/YY</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="payment-form">
+        <div class="form-group">
+            <label>نوع الزائر والعدد</label>
+            <div class="ticket-selector">
+                <label class="ticket-type">
+                    <input type="radio" name="tType" value="150" checked onchange="calculateTotal()"> كبار
+                </label>
+                <label class="ticket-type">
+                    <input type="radio" name="tType" value="100" onchange="calculateTotal()"> أطفال
+                </label>
+                <input type="number" id="vCount" value="1" min="1" style="width: 70px;" oninput="calculateTotal()">
+            </div>
+        </div>
+
+        <div class="price-summary">
+            <span>إجمالي التذكرة:</span>
+            <span style="font-weight: bold; color: var(--primary); font-size: 18px;"><span id="total-display">150.00</span> دج</span>
+        </div>
+
+        <div class="form-group">
+            <label>اسم حامل البطاقة</label>
+            <input type="text" id="input-name" placeholder="مثال: Meriem Oucherif" oninput="updateCard()">
+        </div>
+
+        <div class="form-group">
+            <label>رقم البطاقة</label>
+            <input type="text" id="input-number" maxlength="19" placeholder="0000 0000 0000 0000" oninput="formatCardNumber(this); updateCard();">
+        </div>
+
+        <div class="row">
+            <div class="form-group" style="flex: 2;">
+                <label>تاريخ الانتهاء</label>
+                <input type="text" id="input-date" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this); updateCard();">
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label>CVV</label>
+                <input type="password" id="input-cvv" placeholder="***" maxlength="3">
+            </div>
+        </div>
+
+        <button class="pay-btn" onclick="processPayment()">تأكيد الدفع</button>
+    </div>
+
+    <div id="successView" class="success-overlay">
+        <div style="font-size: 60px;">✅</div>
+        <h2 style="color: var(--primary);">تم الدفع بنجاح!</h2>
+        <p>استمتع بزيارتك لحديقة الحامة</p>
+        <button class="pay-btn" style="width: 80%;" onclick="window.location.href='main.html'">العودة للرئيسية</button>
+    </div>
+</div>
+
+<script>
+    function calculateTotal() {
+        const count = document.getElementById('vCount').value || 1;
+        const price = document.querySelector('input[name="tType"]:checked').value;
+        const total = count * price;
+        document.getElementById('total-display').innerText = total.toFixed(2);
+    }
+
+    function formatCardNumber(input) {
+        let value = input.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+        let formatted = value.match(/.{1,4}/g);
+        input.value = formatted ? formatted.join(' ') : value;
+    }
+
+    function formatExpiry(input) {
+        let value = input.value.replace(/[^0-9]/gi, '');
+        if (value.length >= 2) {
+            input.value = value.slice(0, 2) + '/' + value.slice(2, 4);
+        } else {
+            input.value = value;
+        }
+    }
+
+    function updateCard() {
+        const name = document.getElementById('input-name').value;
+        const number = document.getElementById('input-number').value;
+        const date = document.getElementById('input-date').value;
+
+        document.getElementById('card-name-view').innerText = name.toUpperCase() || "NAME SURNAME";
+        document.getElementById('card-num-view').innerText = number || "•••• •••• •••• ••••";
+        document.getElementById('card-date-view').innerText = date || "MM/YY";
+    }
+
+    function processPayment() {
+        const btn = document.querySelector('.pay-btn');
+        btn.innerText = "جاري التحقق...";
+        btn.disabled = true;
+
+        setTimeout(() => {
+            document.getElementById('successView').style.display = 'flex';
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>

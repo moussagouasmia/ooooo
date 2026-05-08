@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإشعارات - حديقتي</title>
+    <style>
+        :root { --primary: #2e7d32; --accent: #4caf50; --bg: #f0f2f5; }
+        
+        body { 
+            background-color: #f0f2f5; margin: 0; font-family: 'Segoe UI', sans-serif; 
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+        }
+        
+        .phone-screen { 
+            width: 360px; height: 640px; background: white; border: 12px solid #333; 
+            border-radius: 30px; position: relative; overflow-y: auto; display: flex; flex-direction: column; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2); 
+        }
+
+        .header { 
+            background: var(--primary); color: white; padding: 15px; 
+            display: flex; align-items: center; position: sticky; top: 0; z-index: 100;
+        }
+
+        .back-btn { color: white; text-decoration: none; font-size: 20px; margin-left: 15px; }
+
+        .container { padding: 10px; }
+
+        .notif-card {
+            background: white; border-bottom: 1px solid #eee; padding: 15px;
+            display: flex; gap: 12px; transition: 0.3s; cursor: pointer;
+        }
+
+        .notif-card.unread { background: #f1f8e9; }
+
+        .notif-icon {
+            width: 45px; height: 45px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; flex-shrink: 0;
+        }
+
+        .icon-points { background: #fff9c4; color: #f57f17; }
+        .icon-design { background: #e3f2fd; color: #1976d2; }
+        .icon-payment { background: #e8f5e9; color: #2e7d32; }
+
+        .notif-content { flex-grow: 1; }
+        .notif-title { font-size: 14px; font-weight: bold; color: #333; margin-bottom: 4px; }
+        .notif-desc { font-size: 12px; color: #666; line-height: 1.4; }
+        .notif-time { font-size: 10px; color: #999; margin-top: 5px; display: block; }
+
+        .empty-state {
+            text-align: center; padding: 50px 20px; color: #999;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-screen">
+    <div class="header">
+        <a href="main.html" class="back-btn">❯</a>
+        <h3 style="margin:0; flex-grow:1; text-align:center;">التنبيهات</h3>
+    </div>
+
+    <div class="container">
+        <div class="notif-card unread">
+            <div class="notif-icon icon-points">🌟</div>
+            <div class="notif-content">
+                <div class="notif-title">لقد ربحت نقاطاً جديدة!</div>
+                <div class="notif-desc">مبروك! حصلت على 50 نقطة مكافأة لإرسال طلب تصميم حديقتك بنجاح.</div>
+                <span class="notif-time">منذ دقيقتين</span>
+            </div>
+        </div>
+
+        <div class="notif-card unread">
+            <div class="notif-icon icon-design">🎨</div>
+            <div class="notif-content">
+                <div class="notif-title">تحديث حالة الطلب #3011</div>
+                <div class="notif-desc">تم توجيه طلبك "حديقة ريفية" إلى المهندس المختص للمراجعة.</div>
+                <span class="notif-time">منذ ساعة</span>
+            </div>
+        </div>
+
+        <div class="notif-card">
+            <div class="notif-icon icon-payment">🎟️</div>
+            <div class="notif-content">
+                <div class="notif-title">تم إصدار تذكرتك الرقمية</div>
+                <div class="notif-desc">عملية الدفع لزيارة "حديقة الحامة" تمت بنجاح. رمز QR الخاص بك جاهز للاستخدام.</div>
+                <span class="notif-time">أمس، 04:30 م</span>
+            </div>
+        </div>
+
+        <div class="notif-card">
+            <div class="notif-icon icon-points" style="background:#fce4ec; color:#d81b60;">🎁</div>
+            <div class="notif-content">
+                <div class="notif-title">هدية ترحيبية</div>
+                <div class="notif-desc">شكراً لانضمامك إلى تطبيق حديقتي. تفقد قسم "حسابي" لمتابعة رصيد نقاطك.</div>
+                <span class="notif-time">منذ يومين</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // وظيفة بسيطة لجعل الإشعارات مقروءة عند الضغط عليها
+    document.querySelectorAll('.notif-card').forEach(card => {
+        card.addEventListener('click', function() {
+            this.classList.remove('unread');
+        });
+    });
+</script>
+
+</body>
+</html>

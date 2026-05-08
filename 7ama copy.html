@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حديقة الحامة - الموسوعة والتذاكر</title>
+    <style>
+        :root { --primary: #2e7d32; --accent: #4caf50; --bg: #f4f7f6; }
+        
+        body { 
+            background-color: var(--bg); 
+            margin: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            overflow: hidden; /* لمنع التمرير خارج نطاق الهاتف */
+        }
+        
+        .phone-screen { 
+            width: 360px; 
+            height: 640px; 
+            background: white; 
+            border: 12px solid #333; 
+            border-radius: 30px; 
+            position: relative; 
+            overflow-y: auto; 
+            display: flex; 
+            flex-direction: column; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2); 
+        }
+
+        /* رأس الصفحة */
+        .hero-image { 
+            width: 100%; 
+            height: 180px; 
+            background: url('https://images.unsplash.com/photo-1598331885036-581987c76a29?auto=format&fit=crop&w=500') center/cover;
+            position: relative; 
+        }
+
+        .back-btn { 
+            position: absolute; 
+            top: 15px; 
+            right: 15px; 
+            background: rgba(0,0,0,0.6); 
+            color: white; 
+            border-radius: 50%; 
+            width: 35px; 
+            height: 35px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-decoration: none; 
+            font-size: 18px;
+        }
+
+        .info-section { padding: 15px; flex-grow: 1; }
+        .title { font-size: 22px; color: var(--primary); margin: 0; font-weight: bold; }
+        .rating-stars { color: #ffc107; margin: 5px 0; font-size: 16px; }
+
+        /* --- تصميم الخريطة التفاعلية --- */
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background-color: #c8e6c9; 
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 2px solid var(--primary);
+            overflow: hidden;
+            background-image: radial-gradient(#a5d6a7 15%, transparent 15%);
+            background-size: 20px 20px;
+        }
+        .map-path { position: absolute; background: #e0e0e0; z-index: 1; }
+        .pin { position: absolute; z-index: 10; display: flex; flex-direction: column; align-items: center; transition: 0.3s; }
+        .pin-icon { background: white; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.2); border: 1.5px solid var(--primary); font-size: 14px; }
+        .pin-label { background: rgba(0,0,0,0.7); color: white; font-size: 9px; padding: 1px 4px; border-radius: 3px; margin-top: 2px; white-space: nowrap; }
+
+        /* بطاقات المعلومات */
+        .detail-card { 
+            background: #f9f9f9; 
+            padding: 15px; 
+            border-radius: 12px; 
+            margin-bottom: 12px; 
+            border-right: 5px solid var(--primary); 
+            cursor: pointer; 
+            transition: 0.2s;
+        }
+        .detail-card:active { transform: scale(0.98); background: #e8f5e9; }
+        .detail-card h4 { margin: 0 0 5px; color: var(--primary); font-size: 15px; }
+        .detail-card p { margin: 0; font-size: 12px; color: #555; line-height: 1.4; }
+
+        /* --- الـ Slide Panel المنزلق --- */
+        .slide-panel {
+            position: absolute; 
+            bottom: -100%; 
+            left: 0; 
+            width: 100%; 
+            height: 85%;
+            background: white; 
+            border-top-left-radius: 30px; 
+            border-top-right-radius: 30px;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.3); 
+            z-index: 100;
+            transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            overflow-y: auto; 
+            padding: 20px; 
+            box-sizing: border-box;
+        }
+        .slide-panel.active { bottom: 0; }
+        .handle { width: 50px; height: 6px; background: #ddd; border-radius: 10px; margin: 0 auto 20px; cursor: pointer; }
+        
+        .plant-entry { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #ccc; }
+        .plant-header { display: flex; justify-content: space-between; align-items: baseline; }
+        .plant-name { color: var(--primary); font-weight: bold; font-size: 17px; }
+        .plant-latin { font-style: italic; color: #888; font-size: 11px; }
+        .plant-fact { font-size: 13px; color: #444; line-height: 1.6; margin-top: 8px; }
+
+        /* الأزرار السفلية */
+        .footer-actions { padding: 15px; display: flex; flex-direction: column; gap: 10px; background: white; }
+        .btn-pay { 
+            background: var(--primary); 
+            color: white; 
+            padding: 16px; 
+            border: none; 
+            border-radius: 12px; 
+            font-weight: bold; 
+            text-decoration: none; 
+            text-align: center; 
+            font-size: 16px; 
+            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);
+        }
+        .btn-pdf { background: #546e7a; color: white; padding: 10px; border: none; border-radius: 10px; font-size: 12px; cursor: pointer; font-weight: bold; }
+
+        @media print { .back-btn, .footer-actions, .handle { display: none; } .phone-screen { border: none; height: auto; } }
+    </style>
+</head>
+<body>
+
+<div class="phone-screen">
+    <div class="hero-image">
+        <a href="parks.html" class="back-btn">➔</a>
+    </div>
+
+    <div class="info-section">
+        <h1 class="title">حديقة التجارب - الحامة</h1>
+        <div class="rating-stars">★★★★☆ <span style="color:#888; font-size: 11px;">(تقييمك: 4.0)</span></div>
+        
+        <div class="map-container">
+            <div class="map-path" style="width: 100%; height: 6px; top: 50%;"></div>
+            <div class="map-path" style="width: 6px; height: 100%; left: 50%;"></div>
+            <div class="pin" style="top: 80%; left: 45%;"><div class="pin-icon">🚪</div><div class="pin-label">المدخل</div></div>
+            <div class="pin" style="top: 20%; left: 15%;"><div class="pin-icon">🦁</div><div class="pin-label">الحيوانات</div></div>
+            <div class="pin" style="top: 30%; left: 75%;"><div class="pin-icon">☕</div><div class="pin-label">مقهى</div></div>
+            <div class="pin" style="top: 65%; left: 60%;"><div class="pin-icon">🌴</div><div class="pin-label">النباتات</div></div>
+        </div>
+
+        <div class="detail-card" onclick="openSlide()">
+            <h4>🌿 موسوعة النباتات الحقيقية</h4>
+            <p>انقر هنا لاستكشاف الأشجار المعمرة والنباتات النادرة بمعلومات علمية دقيقة من قلب الحديقة.</p>
+        </div>
+
+        <div class="detail-card">
+            <h4>📅 مواعيد الزيارة</h4>
+            <p>مفتوحة طوال أيام الأسبوع.<br>الشتاء: 09:00 - 17:00 | الصيف: 09:00 - 19:00</p>
+        </div>
+    </div>
+
+    <div class="footer-actions">
+        <a href="paying.html" class="btn-pay">🎫 حجز تذكرة إلكترونية</a>
+        <button class="btn-pdf" onclick="window.print()">📥 تحميل الدليل الكامل (PDF)</button>
+    </div>
+
+    <div id="plantsPanel" class="slide-panel">
+        <div class="handle" onclick="closeSlide()"></div>
+        <h2 style="color: var(--primary); text-align: center; margin-top: 0;">موسوعة حديقة الحامة</h2>
+        <p style="text-align: center; font-size: 12px; color: #666; margin-bottom: 20px;">معلومات علمية موثقة</p>
+        
+        <div class="plant-entry">
+            <div class="plant-header">
+                <span class="plant-name">أشجار اللبخ العملاقة</span>
+                <span class="plant-latin">Ficus macrophylla</span>
+            </div>
+            <p class="plant-fact">تعتبر من معالم الحديقة، تتميز بجذورها الهوائية الضخمة التي تتدلى من الأغصان لتشكل جذوعاً جديدة. صُورت فيها عدة أفلام عالمية قديماً.</p>
+        </div>
+
+        <div class="plant-entry">
+            <div class="plant-header">
+                <span class="plant-name">نخيل التمر الكناري</span>
+                <span class="plant-latin">Phoenix canariensis</span>
+            </div>
+            <p class="plant-fact">ينتشر في الممرات الفرنسية للحديقة، ويمتاز بجذعه الغليظ وتاجه الكثيف من السعف الأخضر الزاهي.</p>
+        </div>
+
+        <div class="plant-entry">
+            <div class="plant-header">
+                <span class="plant-name">شجرة الكافور</span>
+                <span class="plant-latin">Cinnamomum camphora</span>
+            </div>
+            <p class="plant-fact">شجرة معمرة تمتاز برائحة عطرية قوية تنبعث من أوراقها، وتعتبر من الأشجار التي توفر ظلاً واسعاً في المنطقة الإنجليزية.</p>
+        </div>
+
+        <div class="plant-entry">
+            <div class="plant-header">
+                <span class="plant-name">زنبق الماء العملاق</span>
+                <span class="plant-latin">Victoria amazonica</span>
+            </div>
+            <p class="plant-fact">يمكن رؤيته في الأحواض المائية بالحديقة، ويمتاز بأوراقه الدائرية الضخمة التي تطفو على سطح الماء.</p>
+        </div>
+
+        <button class="btn-pay" style="width: 100%; margin-top: 10px;" onclick="closeSlide()">العودة للتفاصيل</button>
+    </div>
+</div>
+
+<script>
+    function openSlide() {
+        document.getElementById('plantsPanel').classList.add('active');
+    }
+
+    function closeSlide() {
+        document.getElementById('plantsPanel').classList.remove('active');
+    }
+
+    // التقييم الافتراضي
+    window.onload = function() {
+        if(!localStorage.getItem('alertShown')) {
+            alert("أهلاً بك! لقد حصلت على تقييم 4 نجوم في تجربتك الأولى ⭐⭐⭐⭐");
+            localStorage.setItem('alertShown', 'true');
+        }
+    };
+</script>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حسابي - حديقتي</title>
+    <style>
+        :root { --primary: #2e7d32; --accent: #4caf50; --bg: #f0f2f5; }
+        
+        body { 
+            background-color: #f0f2f5; margin: 0; font-family: 'Segoe UI', sans-serif; 
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+        }
+        
+        .phone-screen { 
+            width: 360px; height: 640px; background: white; border: 12px solid #333; 
+            border-radius: 30px; position: relative; overflow-y: auto; display: flex; flex-direction: column; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2); 
+        }
+
+        .header { 
+            background: var(--primary); color: white; padding: 15px; 
+            display: flex; align-items: center; position: sticky; top: 0; z-index: 100;
+        }
+
+        .back-btn { color: white; text-decoration: none; font-size: 20px; margin-left: 15px; }
+
+        .container { padding: 15px; }
+
+        /* صورة الملف الشخصي */
+        .profile-image-section {
+            text-align: center; padding: 15px 0; position: relative;
+        }
+        .avatar-container {
+            width: 90px; height: 90px; margin: 0 auto; position: relative;
+        }
+        .avatar-preview { 
+            width: 100%; height: 100%; background: #eee; border-radius: 50%; 
+            object-fit: cover; border: 3px solid var(--primary);
+        }
+        .upload-label {
+            position: absolute; bottom: 0; right: 0; background: var(--primary);
+            color: white; border-radius: 50%; width: 28px; height: 28px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 16px; border: 2px solid white;
+        }
+        #imageUpload { display: none; }
+
+        .form-group { margin-bottom: 12px; text-align: right; }
+        label { display: block; font-size: 12px; font-weight: bold; color: #555; margin-bottom: 5px; }
+        input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 13px; box-sizing: border-box; }
+
+        /* قسم كلمة المرور */
+        .password-section {
+            background: #f9f9f9; padding: 12px; border-radius: 12px; margin-top: 10px;
+            border: 1px solid #eee; display: none;
+        }
+        .btn-toggle-pw { background: none; border: none; color: var(--primary); font-size: 12px; cursor: pointer; text-decoration: underline; padding: 0; }
+        .btn-save-pw { width: 100%; padding: 10px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 13px; margin-top: 10px; cursor: pointer; }
+
+        /* النقاط والإحصائيات */
+        .points-box {
+            background: linear-gradient(45deg, #2e7d32, #4caf50); color: white;
+            padding: 15px; border-radius: 12px; text-align: center; margin: 15px 0;
+        }
+
+        .stat-item { background: #e8f5e9; padding: 10px; border-radius: 10px; text-align: center; }
+        .stat-val { display: block; font-weight: bold; color: var(--primary); }
+
+        /* رزنامة الفعاليات والزيارات القادمة */
+        .calendar-section { margin-top: 20px; }
+        .calendar-card {
+            background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 12px;
+            box-shadow: 0 20px 5px rgba(0,0,0,0.05);
+        }
+        .event-item {
+            display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #f5f5f5;
+        }
+        .event-item:last-child { border-bottom: none; }
+        .event-date {
+            background: var(--primary); color: white; padding: 5px 10px;
+            border-radius: 8px; text-align: center; min-width: 45px; margin-left: 12px;
+        }
+        .event-date span { display: block; font-size: 14px; font-weight: bold; }
+        .event-date small { font-size: 9px; text-transform: uppercase; }
+        .event-info b { display: block; font-size: 13px; color: #333; }
+        .event-info span { font-size: 11px; color: #777; }
+
+        .btn-logout { width: 100%; padding: 12px; background: #ffebee; color: #c62828; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 20px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="phone-screen">
+    <div class="header">
+        <a href="main.html" class="back-btn">❯</a>
+        <h3 style="margin:0; flex-grow:1; text-align:center;">إعدادات الحساب</h3>
+    </div>
+
+    <div class="container">
+        <div class="profile-image-section">
+            <div class="avatar-container">
+                <img id="profilePic" src="https://via.placeholder.com/100" class="avatar-preview" alt="الصورة">
+                <label for="imageUpload" class="upload-label">+</label>
+                <input type="file" id="imageUpload" accept="image/*" onchange="previewImage(event)">
+            </div>
+            <p style="font-size: 11px; color: #777; margin-top: 8px;">تغيير الصورة الشخصية</p>
+        </div>
+
+        <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input type="text" value="Meriem Oucherif ">
+        </div>
+
+        <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" value="Meriem.Oucherif@example.com">
+        </div>
+
+        <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input type="tel" value="0550123456">
+        </div>
+
+        <div class="form-group">
+            <button class="btn-toggle-pw" onclick="togglePasswordSection()">تغيير كلمة المرور</button>
+            <div id="passwordFields" class="password-section">
+                <label>كلمة المرور الجديدة</label>
+                <input type="password" id="newPassword" placeholder="أدخل كلمة المرور الجديدة">
+                <button class="btn-save-pw" onclick="saveNewPassword()">حفظ كلمة المرور الجديدة</button>
+            </div>
+        </div>
+
+        <div class="points-box">
+            <div style="font-size: 12px;">رصيد النقاط</div>
+            <div style="font-size: 24px; font-weight: bold;">1,250</div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+            <div class="stat-item"><span class="stat-val">12</span><small>زيارات</small></div>
+            <div class="stat-item"><span class="stat-val">5</span><small>تقييمات</small></div>
+            <div class="stat-item"><span class="stat-val">3</span><small>طلبات</small></div>
+        </div>
+
+        <div class="calendar-section">
+            <h4 style="margin: 0 0 10px; color: var(--primary); font-size: 15px;">📅 رزنامة الفعاليات والزيارات</h4>
+            <div class="calendar-card">
+                <div class="event-item">
+                    <div class="event-date"><span>25</span><small>أفريل</small></div>
+                    <div class="event-info">
+                        <b>زيارة حديقة التجارب الحامة</b>
+                        <span>⏰ 10:00 صباحاً</span>
+                    </div>
+                </div>
+                <div class="event-item">
+                    <div class="event-date"><span>02</span><small>ماي</small></div>
+                    <div class="event-info">
+                        <b>مهرجان الزهور السنوي</b>
+                        <span>📍 الجزائر العاصمة</span>
+                    </div>
+                </div>
+                <div class="event-item">
+                    <div class="event-date"><span>15</span><small>ماي</small></div>
+                    <div class="event-info">
+                        <b>ورشة تنسيق الحدائق</b>
+                        <span>⭐ فعالية خاصة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-logout" onclick="location.href='index.html'">تسجيل الخروج</button>
+    </div>
+</div>
+
+<script>
+    function previewImage(event) {
+        const reader = new FileReader();
+        reader.onload = function() {
+            document.getElementById('profilePic').src = reader.result;
+        }
+        reader.readAsDataURL(event.target.files[0]);
+    }
+
+    function togglePasswordSection() {
+        const section = document.getElementById('passwordFields');
+        section.style.display = (section.style.display === 'none' || section.style.display === '') ? 'block' : 'none';
+    }
+
+    function saveNewPassword() {
+        alert("تم حفظ كلمة المرور الجديدة بنجاح ✅");
+        document.getElementById('passwordFields').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>

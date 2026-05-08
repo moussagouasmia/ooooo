@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدفع الإلكتروني - الواجهة 5</title>
+    <style>
+        :root { --primary: #2e7d32; --accent: #4caf50; --bg: #f4f7f6; }
+        
+        body { 
+            background-color: #f0f2f5; margin: 0; font-family: 'Segoe UI', sans-serif; 
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+        }
+        
+        .phone-screen { 
+            width: 360px; height: 640px; background: white; border: 12px solid #333; 
+            border-radius: 30px; position: relative; overflow-y: auto; display: flex; flex-direction: column; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2); 
+        }
+
+        .header { 
+            background: var(--primary); color: white; padding: 15px; 
+            display: flex; align-items: center; position: sticky; top: 0; z-index: 100;
+        }
+
+        .back-btn { color: white; text-decoration: none; font-size: 20px; margin-left: 15px; }
+
+        .container { padding: 20px; }
+
+        .form-group { margin-bottom: 12px; }
+        label { display: block; font-size: 12px; font-weight: bold; color: #555; margin-bottom: 5px; }
+        
+        select, input { 
+            width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; 
+            font-size: 14px; outline: none; box-sizing: border-box; transition: 0.3s;
+        }
+        input:focus { border-color: var(--primary); }
+
+        .ticket-options {
+            display: flex; gap: 15px; margin-bottom: 15px; background: #fff; padding: 10px; border-radius: 10px; border: 1px solid #eee;
+        }
+        .option-item { display: flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; }
+        .option-item input { width: auto; cursor: pointer; }
+
+        .card-details {
+            background: #f9f9f9; padding: 15px; border-radius: 15px; 
+            border: 1px solid #eee; margin-top: 15px;
+        }
+
+        .row { display: flex; gap: 10px; }
+
+        .price-box {
+            background: #e8f5e9; padding: 12px; border-radius: 12px;
+            text-align: center; margin: 15px 0; border: 1px dashed var(--primary);
+        }
+
+        .total-price { font-size: 22px; color: var(--primary); font-weight: bold; }
+
+        .btn-pay { 
+            width: 100%; padding: 16px; background: var(--primary); color: white; 
+            border: none; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 16px;
+        }
+
+        #ticketSection {
+            display: none; text-align: center; margin-top: 20px; padding: 15px;
+            border: 2px solid #eee; border-radius: 15px; animation: slideUp 0.5s;
+        }
+
+        .qr-code { width: 150px; height: 150px; margin: 10px auto; border: 1px solid #ddd; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .points-alert {
+            display: none; background: #fff9c4; color: #f57f17; padding: 10px;
+            border-radius: 8px; font-size: 12px; margin-top: 10px; text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-screen">
+    <div class="header">
+        <a href="main.html" class="back-btn">❯</a>
+        <h3 style="margin:0">الدفع الإلكتروني</h3>
+    </div>
+
+    <div class="container">
+        <div class="form-group">
+            <label>الولاية والحديقة</label>
+            <div class="row">
+                <select id="state"><option>الجزائر العاصمة</option><option>وهران</option></select>
+                <select id="garden"><option>حديقة الحامة</option></select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>نوع التذكرة</label>
+            <div class="ticket-options">
+                <label class="option-item">
+                    <input type="radio" name="ticketType" value="150" checked onclick="updatePrice()"> كبار (150 د.ج)
+                </label>
+                <label class="option-item">
+                    <input type="radio" name="ticketType" value="100" onclick="updatePrice()"> أطفال (100 د.ج)
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>عدد الزوار</label>
+            <input type="number" id="visitors" value="1" min="1" oninput="updatePrice()">
+        </div>
+
+        <div class="card-details">
+            <label style="color: var(--primary); margin-bottom: 10px;">💳 تفاصيل البطاقة البنكية</label>
+            
+            <div class="form-group">
+                <label>اسم صاحب البطاقة</label>
+                <input type="text" id="cardName" placeholder="الاسم الكامل">
+            </div>
+
+            <div class="form-group">
+                <label>رقم البطاقة</label>
+                <input type="text" id="cardNumber" maxlength="16" placeholder="**** **** **** ****">
+            </div>
+
+            <div class="row">
+                <div class="form-group" style="flex: 2;">
+                    <label>تاريخ الانتهاء</label>
+                    <input type="text" id="cardDate" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>رمز CVV</label>
+                    <input type="password" id="cardCVV" placeholder="123" maxlength="3">
+                </div>
+            </div>
+        </div>
+
+        <div class="price-box">
+            <div style="font-size: 11px; color: #666;">إجمالي المبلغ المستحق</div>
+            <div class="total-price"><span id="priceDisplay">150</span> د.ج</div>
+        </div>
+
+        <button class="btn-pay" onclick="confirmPayment()">تأكيد الدفع 🔒</button>
+
+        <div id="pointsMsg" class="points-alert">🌟 مبروك! حصلت على <b>20 نقطة</b>.</div>
+
+        <div id="ticketSection">
+            <h4 style="margin:0; color: var(--primary);">تذكرتك الرقمية</h4>
+            <div class="qr-code">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=UserTicket_Secure" style="width:100%">
+            </div>
+            <p style="font-size: 11px; color: #777;">رمز الـ QR جاهز للمسح</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function formatExpiry(input) {
+        let val = input.value.replace(/\D/g, ''); 
+        if (val.length >= 2) {
+            input.value = val.substring(0, 2) + '/' + val.substring(2, 4);
+        } else {
+            input.value = val;
+        }
+    }
+
+    function updatePrice() {
+        const count = document.getElementById('visitors').value || 1;
+        // جلب السعر من الخيار المختار حالياً
+        const selectedOption = document.querySelector('input[name="ticketType"]:checked');
+        const pricePerTicket = selectedOption ? selectedOption.value : 150;
+        
+        // تحديث النص في الأسفل
+        document.getElementById('priceDisplay').innerText = count * pricePerTicket;
+    }
+
+    function confirmPayment() {
+        const cardNum = document.getElementById('cardNumber').value;
+        const cardDate = document.getElementById('cardDate').value;
+
+        if(cardNum.length < 16 || cardDate.length < 5) {
+            alert("يرجى إكمال بيانات البطاقة بشكل صحيح (MM/YY)");
+            return;
+        }
+
+        const btn = document.querySelector('.btn-pay');
+        btn.innerText = "جاري الدفع...";
+        btn.disabled = true;
+
+        setTimeout(() => {
+            btn.style.display = "none";
+            document.getElementById('ticketSection').style.display = "block";
+            document.getElementById('pointsMsg').style.display = "block";
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
